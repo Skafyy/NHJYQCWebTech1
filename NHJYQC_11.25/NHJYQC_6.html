@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery Számológép</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $("#szamol-gomb").click(function() {
+                var aStr = $("#szamA").val().trim();
+                var bStr = $("#szamB").val().trim();
+                var muvelet = $("input[name='muvelet']:checked").val();
+
+                if (aStr === "" || bStr === "" || isNaN(aStr) || isNaN(bStr) || !Number.isInteger(Number(aStr)) || !Number.isInteger(Number(bStr))) {
+                    alert("Hiba: Kérlek, két egész számot adj meg!");
+                    return;
+                }
+
+                if (!muvelet) {
+                    alert("Hiba: Válassz ki egy műveletet!");
+                    return;
+                }
+
+                var a = parseInt(aStr, 10);
+                var b = parseInt(bStr, 10);
+                var eredmeny;
+
+                switch (muvelet) {
+                    case "szorzas":
+                        eredmeny = a * b;
+                        break;
+                    case "osztas":
+                        if (b === 0) {
+                            alert("Hiba: Nullával nem lehet osztani!");
+                            return;
+                        }
+                        eredmeny = a / b;
+                        break;
+                    case "osszeadas":
+                        eredmeny = a + b;
+                        break;
+                    case "kivonas":
+                        eredmeny = a - b;
+                        break;
+                }
+
+                $("#eredmeny").text(eredmeny);
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>jQuery feladat</h1>
+    <p><strong>Adjon meg két egész számot!</strong></p>
+
+    <form id="szamologep-urlap">
+        <p><label for="szamA"><strong>A = </strong></label><input type="text" id="szamA"></p>
+        <p><label for="szamB"><strong>B = </strong></label><input type="text" id="szamB"></p>
+
+        <p><input type="radio" name="muvelet" value="szorzas" id="op-mul"><label for="op-mul"> A * B</label></p>
+        <p><input type="radio" name="muvelet" value="osztas" id="op-div"><label for="op-div"> A / B</label></p>
+        <p><input type="radio" name="muvelet" value="osszeadas" id="op-add"><label for="op-add"> A + B</label></p>
+        <p><input type="radio" name="muvelet" value="kivonas" id="op-sub"><label for="op-sub"> A - B</label></p>
+
+        <button type="button" id="szamol-gomb">Számol</button>
+        <span style="margin-left: 15px;"><strong>Eredmény: </strong><span id="eredmeny"></span></span>
+    </form>
+</body>
+</html>

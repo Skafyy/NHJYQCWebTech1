@@ -1,0 +1,36 @@
+{
+  "egyetem": {
+    "nev": "MISKOLCI EGYETEM",
+    "cim": "3515 Miskolc Egyetemváros",
+    "telefonszam": {
+      "vezetekes": "0646 555-125",
+      "mobil": "0670 555-4567"
+    }
+  },
+  "orarend": [
+    {
+      "targy": "Web technológiák 1.",
+      "idopont": { "nap": "Szerda", "tol": "12:00", "ig": "12:30" },
+      "helyszin": "Inf/101",
+      "oktato": "Dr. Bednarik László",
+      "szak": "MI, PTI",
+      "tipus": "Gyk."
+    },
+    {
+      "targy": "Adatbázisrendszerek",
+      "idopont": { "nap": "Hétfő", "tol": "10:00", "ig": "12:00" },
+      "helyszin": "XXXII. előadó",
+      "oktato": "Dr. Kovács László",
+      "szak": "MI, PTI",
+      "tipus": "Ea."
+    },
+    {
+      "targy": "Algoritmusok és adatszerkezetek",
+      "idopont": { "nap": "Kedd", "tol": "14:00", "ig": "16:00" },
+      "helyszin": "Inf/103",
+      "oktato": "Dr. Gégény Dávid",
+      "szak": "PTI",
+      "tipus": "Gyk."
+    }
+  ]
+}
