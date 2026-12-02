@@ -1,36 +1,50 @@
 {
-  "egyetem": {
-    "nev": "MISKOLCI EGYETEM",
-    "cim": "3515 Miskolc Egyetemváros",
-    "telefonszam": {
-      "vezetekes": "0646 555-125",
-      "mobil": "0670 555-4567"
-    }
+  "egyetem": "MISKOLCI EGYETEM",
+  "cim": "3515 Miskolc Egyetemváros",
+  "telefonszam": {
+    "vezetekes": "0646 555-125",
+    "mobil": "0670 555-4567"
   },
-  "orarend": [
+  "orak": [
+    {
+      "targy": "Adatbázisrendszerek II.",
+      "idopont": { "nap": "Hétfő", "tol": "10:00", "ig": "12:00" },
+      "helyszin": "A1/312",
+      "oktato": "Dr. Kovács László",
+      "szak": "ME, PTI",
+      "tipus": "Ea."
+    },
+    {
+      "targy": "Valószínűségszámítás és statisztika",
+      "idopont": { "nap": "Kedd", "tol": "08:00", "ig": "10:00" },
+      "helyszin": "A1/204",
+      "oktato": "Dr. Fegyverneki Sándor",
+      "szak": "ME, PTI",
+      "tipus": "Ea."
+    },
     {
       "targy": "Web technológiák 1.",
       "idopont": { "nap": "Szerda", "tol": "12:00", "ig": "12:30" },
       "helyszin": "Inf/101",
       "oktato": "Dr. Bednarik László",
-      "szak": "MI, PTI",
+      "szak": "ME, PTI",
       "tipus": "Gyk."
     },
     {
-      "targy": "Adatbázisrendszerek",
-      "idopont": { "nap": "Hétfő", "tol": "10:00", "ig": "12:00" },
-      "helyszin": "XXXII. előadó",
-      "oktato": "Dr. Kovács László",
-      "szak": "MI, PTI",
-      "tipus": "Ea."
-    },
-    {
-      "targy": "Algoritmusok és adatszerkezetek",
-      "idopont": { "nap": "Kedd", "tol": "14:00", "ig": "16:00" },
+      "targy": "Vállalati információs rendszerek fejlesztése",
+      "idopont": { "nap": "Csütörtök", "tol": "14:00", "ig": "16:00" },
       "helyszin": "Inf/103",
-      "oktato": "Dr. Gégény Dávid",
-      "szak": "PTI",
+      "oktato": "Dr. Sasvári Péter",
+      "szak": "ME, PTI",
       "tipus": "Gyk."
+    },
+    {
+      "targy": "Mesterséges Intelligencia Alapjai",
+      "idopont": { "nap": "Kedd", "tol": "08:00", "ig": "12:00" },
+      "helyszin": "Inf/202",
+      "oktato": "Fazekas Levente",
+      "szak": "ME, PTI",
+      "tipus": "Ea."
     }
   ]
 }

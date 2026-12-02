@@ -2,44 +2,44 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
-    <title>jQuery Számológép</title>
+    <title>NHJYQC - jQuery feladat</title>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
-        $(document).ready(function() {
-            $("#szamol-gomb").click(function() {
-                var aStr = $("#szamA").val().trim();
-                var bStr = $("#szamB").val().trim();
-                var muvelet = $("input[name='muvelet']:checked").val();
+        $(document).ready(function () {
+            $("#szamol").click(function () {
+                const aStr = $("#szam_a").val().trim();
+                const bStr = $("#szam_b").val().trim();
+                const muvelet = $("input[name='muvelet']:checked").val();
 
-                if (aStr === "" || bStr === "" || isNaN(aStr) || isNaN(bStr) || !Number.isInteger(Number(aStr)) || !Number.isInteger(Number(bStr))) {
-                    alert("Hiba: Kérlek, két egész számot adj meg!");
+                if (aStr === "" || bStr === "" || !Number.isInteger(Number(aStr)) || !Number.isInteger(Number(bStr))) {
+                    alert("Kérem, két érvényes egész számot adjon meg!");
                     return;
                 }
 
                 if (!muvelet) {
-                    alert("Hiba: Válassz ki egy műveletet!");
+                    alert("Kérem, válasszon ki egy műveletet!");
                     return;
                 }
 
-                var a = parseInt(aStr, 10);
-                var b = parseInt(bStr, 10);
-                var eredmeny;
+                const a = parseInt(aStr, 10);
+                const b = parseInt(bStr, 10);
+                let eredmeny;
 
                 switch (muvelet) {
-                    case "szorzas":
+                    case "*":
                         eredmeny = a * b;
                         break;
-                    case "osztas":
+                    case "/":
                         if (b === 0) {
-                            alert("Hiba: Nullával nem lehet osztani!");
+                            alert("Nullával nem lehet osztani!");
                             return;
                         }
                         eredmeny = a / b;
                         break;
-                    case "osszeadas":
+                    case "+":
                         eredmeny = a + b;
                         break;
-                    case "kivonas":
+                    case "-":
                         eredmeny = a - b;
                         break;
                 }
@@ -50,20 +50,30 @@
     </script>
 </head>
 <body>
-    <h1>jQuery feladat</h1>
-    <p><strong>Adjon meg két egész számot!</strong></p>
+    <h2>jQuery feladat</h2>
+    <p>Adjon meg két egész számot!</p>
 
-    <form id="szamologep-urlap">
-        <p><label for="szamA"><strong>A = </strong></label><input type="text" id="szamA"></p>
-        <p><label for="szamB"><strong>B = </strong></label><input type="text" id="szamB"></p>
+    <form id="szamologep_urlap">
+        <div>
+            <label for="szam_a">A = </label>
+            <input type="text" id="szam_a">
+        </div>
+        <div style="margin: 8px 0;">
+            <label for="szam_b">B = </label>
+            <input type="text" id="szam_b">
+        </div>
 
-        <p><input type="radio" name="muvelet" value="szorzas" id="op-mul"><label for="op-mul"> A * B</label></p>
-        <p><input type="radio" name="muvelet" value="osztas" id="op-div"><label for="op-div"> A / B</label></p>
-        <p><input type="radio" name="muvelet" value="osszeadas" id="op-add"><label for="op-add"> A + B</label></p>
-        <p><input type="radio" name="muvelet" value="kivonas" id="op-sub"><label for="op-sub"> A - B</label></p>
+        <div>
+            <input type="radio" name="muvelet" id="m_szor" value="*"><label for="m_szor"> A * B</label><br>
+            <input type="radio" name="muvelet" id="m_oszt" value="/"><label for="m_oszt"> A / B</label><br>
+            <input type="radio" name="muvelet" id="m_ossz" value="+"><label for="m_ossz"> A + B</label><br>
+            <input type="radio" name="muvelet" id="m_kiv" value="-"><label for="m_kiv"> A - B</label>
+        </div>
 
-        <button type="button" id="szamol-gomb">Számol</button>
-        <span style="margin-left: 15px;"><strong>Eredmény: </strong><span id="eredmeny"></span></span>
+        <div style="margin-top: 12px;">
+            <button type="button" id="szamol">Számol</button>
+            <strong style="margin-left: 15px;">Eredmény: <span id="eredmeny"></span></strong>
+        </div>
     </form>
 </body>
 </html>

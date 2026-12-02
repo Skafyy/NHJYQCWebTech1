@@ -2,51 +2,57 @@
 <html lang="hu">
 <head>
     <meta charset="UTF-8">
-    <title>jQuery feladatok</title>
+    <title>NHJYQC - jQuery feladatok</title>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="4.js"></script>
+    <script src="NHJYQC_4.js"></script>
     <style>
-        #urlap-doboz {
-            background-color: #b3d4fc;
+        #urlap_doboz {
+            background-color: #b9d5f5;
             padding: 15px;
-            width: 350px;
+            width: 320px;
             margin: 15px 0;
+        }
+        label {
+            display: inline-block;
+            width: 60px;
+        }
+        .sor {
+            margin-bottom: 10px;
         }
     </style>
 </head>
 <body>
-    <h1>jQuery feladatok</h1>
-    
+    <h2>jQuery feladatok</h2>
+
     <div id="bekezdesek">
         <p><strong>A jQuery egy JavaScript programozói könyvtár, amelyet John Resig kezdett fejleszteni.</strong></p>
         <p>Elterjedtnek tekinthető, segítségével könnyen bejárható egy HTML oldal DOM-ja.</p>
         <p>Effekteket és animációt adhatunk HTML elemeinkhez. Számtalan plugint írtak hozzá.</p>
     </div>
 
-    <button id="p-elrejt">Elrejt</button>
-    <button id="p-megjelenit">Megjelenít</button>
-    <button id="p-toggle">Ki/Bekapcsol</button>
+    <button id="p_elrejt">Elrejt</button>
+    <button id="p_megjelenit">Megjelenít</button>
+    <button id="p_kapcsolo">Ki/Bekapcsol</button>
 
-    <div id="urlap-doboz">
-        <h2>Űrlap</h2>
+    <div id="urlap_doboz">
+        <h3>Űrlap</h3>
         <form>
-            <p>Név: <input type="text"></p>
-            <p>Email: <input type="email"></p>
-            <p>Jelszó: <input type="password"></p>
+            <div class="sor"><label for="nev4">Név:</label><input type="text" id="nev4"></div>
+            <div class="sor"><label for="email4">Email:</label><input type="email" id="email4"></div>
+            <div class="sor"><label for="jelszo4">Jelszó:</label><input type="password" id="jelszo4"></div>
             <button type="button">Jelentkezés</button>
         </form>
     </div>
 
     <div>
-        <button id="op-01">Áttetszőség = 0.1</button>
-        <button id="op-05">Áttetszőség = 0.5</button>
-        <button id="op-08">Áttetszőség = 0.8</button>
+        <button id="op_01">Áttetszőség = 0.1</button>
+        <button id="op_05">Áttetszőség = 0.5</button>
+        <button id="op_08">Áttetszőség = 0.8</button>
     </div>
-    <br>
-    <div>
-        <button id="f-elrejt">Elrejt</button>
-        <button id="f-megjelenit">Megjelenít</button>
-        <button id="f-toggle">Ki/Bekapcsol</button>
+    <div style="margin-top: 8px;">
+        <button id="f_elrejt">Elrejt</button>
+        <button id="f_megjelenit">Megjelenít</button>
+        <button id="f_kapcsolo">Ki/Bekapcsol</button>
     </div>
 </body>
 </html>
