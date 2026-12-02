@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>NHJYQC - jQuery feladat</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#szamol").click(function () {
+                const aStr = $("#szam_a").val().trim();
+                const bStr = $("#szam_b").val().trim();
+                const muvelet = $("input[name='muvelet']:checked").val();
+
+                if (aStr === "" || bStr === "" || !Number.isInteger(Number(aStr)) || !Number.isInteger(Number(bStr))) {
+                    alert("Kérem, két érvényes egész számot adjon meg!");
+                    return;
+                }
+
+                if (!muvelet) {
+                    alert("Kérem, válasszon ki egy műveletet!");
+                    return;
+                }
+
+                const a = parseInt(aStr, 10);
+                const b = parseInt(bStr, 10);
+                let eredmeny;
+
+                switch (muvelet) {
+                    case "*":
+                        eredmeny = a * b;
+                        break;
+                    case "/":
+                        if (b === 0) {
+                            alert("Nullával nem lehet osztani!");
+                            return;
+                        }
+                        eredmeny = a / b;
+                        break;
+                    case "+":
+                        eredmeny = a + b;
+                        break;
+                    case "-":
+                        eredmeny = a - b;
+                        break;
+                }
+
+                $("#eredmeny").text(eredmeny);
+            });
+        });
+    </script>
+</head>
+<body>
+    <h2>jQuery feladat</h2>
+    <p>Adjon meg két egész számot!</p>
+
+    <form id="szamologep_urlap">
+        <div>
+            <label for="szam_a">A = </label>
+            <input type="text" id="szam_a">
+        </div>
+        <div style="margin: 8px 0;">
+            <label for="szam_b">B = </label>
+            <input type="text" id="szam_b">
+        </div>
+
+        <div>
+            <input type="radio" name="muvelet" id="m_szor" value="*"><label for="m_szor"> A * B</label><br>
+            <input type="radio" name="muvelet" id="m_oszt" value="/"><label for="m_oszt"> A / B</label><br>
+            <input type="radio" name="muvelet" id="m_ossz" value="+"><label for="m_ossz"> A + B</label><br>
+            <input type="radio" name="muvelet" id="m_kiv" value="-"><label for="m_kiv"> A - B</label>
+        </div>
+
+        <div style="margin-top: 12px;">
+            <button type="button" id="szamol">Számol</button>
+            <strong style="margin-left: 15px;">Eredmény: <span id="eredmeny"></span></strong>
+        </div>
+    </form>
+</body>
+</html>
