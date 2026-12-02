@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>NHJYQC - jQuery UI feladatok</title>
+    <link rel="stylesheet" href="jquery/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="jquery/jquery-ui.js"></script>
+    <script src="NHJYQC_6.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        #doboz {
+            width: 280px;
+            height: 80px;
+            background-color: #f4dc60;
+            border: 2px solid #333;
+            padding: 15px;
+            font-weight: bold;
+            margin-top: 15px;
+            cursor: move;
+        }
+        .feladat-blokk {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        .sor {
+            margin-bottom: 10px;
+        }
+        label {
+            display: inline-block;
+            width: 110px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>NHJYQC - jQuery és jQuery UI feladatok</h2>
+
+    <div id="lapok">
+        <ul>
+            <li><a href="#feladat1">1. Feladat: Doboz animáció és mozgatás</a></li>
+            <li><a href="#feladat2">2. Feladat: Interaktív számológép</a></li>
+        </ul>
+
+        <div id="feladat1" class="feladat-blokk">
+            <button id="indit" title="Elindítja a doboz animációját">Animáció indítása</button>
+            <button id="effekt" title="Megrázza a dobozt">Rázás effekt (Shake)</button>
+            <button id="szinvaltas" title="Színt vált animálva">Színváltás</button>
+
+            <div id="doboz">ME - PTI (Húzható és átméretezhető)</div>
+        </div>
+
+        <div id="feladat2" class="feladat-blokk">
+            <div class="sor">
+                <label for="a_ertek">A értéke:</label>
+                <input type="number" id="a_ertek" value="10">
+            </div>
+            <div class="sor">
+                <label for="b_ertek">B értéke:</label>
+                <input type="number" id="b_ertek" value="5">
+            </div>
+            <div class="sor">
+                <label>Művelet:</label>
+                <input type="radio" name="muvelet" id="osszead" value="+" checked>
+                <label for="osszead" style="width: auto;">A + B</label>
+                <input type="radio" name="muvelet" id="kivon" value="-">
+                <label for="kivon" style="width: auto;">A - B</label>
+                <input type="radio" name="muvelet" id="szoroz" value="*">
+                <label for="szoroz" style="width: auto;">A * B</label>
+                <input type="radio" name="muvelet" id="oszt" value="/">
+                <label for="oszt" style="width: auto;">A / B</label>
+            </div>
+            <div class="sor">
+                <label for="datum">Dátum:</label>
+                <input type="text" id="datum" placeholder="Válassz dátumot...">
+            </div>
+            <div class="sor">
+                <button id="szamol">Számolás</button>
+            </div>
+            <div id="eredmeny_doboz" style="margin-top: 10px; font-weight: bold;">
+                Eredmény: <span id="eredmeny">-</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="uzenet_dialog" title="Információ" style="display: none;">
+        <p>Az animáció sikeresen lefutott!</p>
+    </div>
+</body>
+</html>
